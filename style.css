@@ -1,297 +1,382 @@
+/* ===========================
+   Google Font & Reset
+=========================== */
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+    font-family:'Poppins',sans-serif;
 }
 
 body{
-    background:#0f172a;
-    color:white;
+    background:#f5f7fb;
+    color:#222;
+    line-height:1.7;
 }
 
-nav{
+/* ===========================
+   Navbar
+=========================== */
+
+.navbar{
+    position:sticky;
+    top:0;
+    width:100%;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:20px 10%;
-    background:#111827;
+    padding:18px 8%;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(12px);
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+    z-index:999;
 }
 
-nav h2{
-    color:#22c55e;
+.logo h2{
+    font-size:30px;
+    font-weight:700;
 }
 
-nav ul{
+.logo span{
+    color:#28a745;
+}
+
+.nav-links{
+    display:flex;
     list-style:none;
-    display:flex;
-    gap:25px;
+    gap:35px;
 }
 
-nav a{
+.nav-links a{
     text-decoration:none;
-    color:white;
-    transition:0.3s;
+    color:#222;
+    font-weight:500;
+    transition:.3s;
 }
 
-nav a:hover{
-    color:#22c55e;
+.nav-links a:hover{
+    color:#28a745;
 }
 
-
-
-.auth{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#0f172a,#111827);
-}
-
-.form-box{
-    background:#1f2937;
-    padding:40px;
-    border-radius:12px;
-    width:350px;
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-    box-shadow:0 0 20px rgba(0,0,0,0.4);
-}
-
-.form-box h2{
-    text-align:center;
-    margin-bottom:10px;
-    color:#22c55e;
-}
-
-
-.form-box input{
-    padding:12px;
+#darkModeBtn{
+    width:45px;
+    height:45px;
     border:none;
-    border-radius:6px;
-    background:#374151;
-    color:white;
-    font-size:14px;
-    outline:none;
-    transition:0.3s;
-}
- 
-
-.form-box input:focus{
-    border:1px solid #22c55e;
-    box-shadow:0 0 5px #22c55e;
-}
-
-
-.form-box input[type="date"]::-webkit-calendar-picker-indicator{
-    filter: invert(1);
+    border-radius:50%;
     cursor:pointer;
+    background:#28a745;
+    color:#fff;
+    font-size:20px;
 }
 
-.form-box button{
-    padding:10px;
-    border:none;
-    border-radius:6px;
-    background:#22c55e;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.gender{
-    text-align:center;
-}
-
-.gender-title{
-    margin-bottom:10px;
-    color:#22c55e;
-    font-weight:bold;
-}
-
-.gender-options{
-    display:flex;
-    justify-content:center;
-    gap:40px;
-}
-
-.gender-options label{
-    display:flex;
-    align-items:center;
-    gap:5px;
-    cursor:pointer;
-}
-
-.gender-options input{
-    accent-color:#22c55e;
-}
-
-.form-box button:hover{
-    background:#16a34a;
-}
-
+/* ===========================
+Hero
+=========================== */
 
 .hero{
-    height:90vh;
+    min-height:90vh;
     display:flex;
-    flex-direction:column;
     justify-content:center;
     align-items:center;
     text-align:center;
-    padding:20px;
+    padding:40px;
+    background:linear-gradient(135deg,#28a745,#58d68d);
+    color:white;
 }
 
 .hero h1{
-    font-size:48px;
+    font-size:60px;
     margin-bottom:20px;
 }
 
 .hero span{
-    color:#22c55e;
+    color:#ffe66d;
 }
 
 .hero p{
-    margin-bottom:30px;
-    opacity:0.8;
+    font-size:20px;
+    max-width:700px;
+    margin:auto;
+}
+
+.hero-buttons{
+    margin-top:35px;
 }
 
 .btn{
-    padding:12px 25px;
-    background:#22c55e;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
+    display:inline-block;
+    padding:15px 35px;
+    border-radius:40px;
+    background:white;
+    color:#28a745;
+    text-decoration:none;
     font-weight:bold;
+    transition:.3s;
+    margin:10px;
 }
 
 .btn:hover{
-    background:#16a34a;
+    transform:translateY(-6px);
 }
 
+.btn-outline{
+    background:transparent;
+    color:white;
+    border:2px solid white;
+}
+
+.btn-outline:hover{
+    background:white;
+    color:#28a745;
+}
+
+/* ===========================
+Sections
+=========================== */
 
 .section{
-    padding:80px 10%;
-    text-align:center;
+    padding:90px 8%;
 }
 
 .section h2{
-    margin-bottom:40px;
-    color:#22c55e;
+    text-align:center;
+    font-size:42px;
+    margin-bottom:50px;
+    color:#28a745;
 }
+/* ===========================
+Cards
+=========================== */
 
 .cards{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
     gap:30px;
 }
 
 .card{
-    background:#1f2937;
-    padding:30px;
-    border-radius:10px;
-    transition:0.3s;
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.4s;
 }
 
 .card:hover{
-    transform:translateY(-8px);
+    transform:translateY(-12px);
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
 }
+
+.card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.card h3{
+    text-align:center;
+    margin:20px 0 10px;
+    color:#28a745;
+}
+
+.card p{
+    padding:0 20px 25px;
+    text-align:center;
+    color:#555;
+}
+
+/* ===========================
+Calculator
+=========================== */
+
+.calculator{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.calculator input{
+    width:100%;
+    padding:15px;
+    margin:15px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:17px;
+}
+
+.calculator button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#28a745;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.calculator button:hover{
+    background:#218838;
+}
+
+.calculator h3{
+    margin-top:20px;
+    text-align:center;
+    color:#28a745;
+}
+
+/* ===========================
+Footer
+=========================== */
 
 footer{
-    background:#111827;
+    background:#111;
+    color:white;
     text-align:center;
-    padding:20px;
-    margin-top:50px;
-    font-size:14px;
-    opacity:0.7;
+    padding:40px 20px;
 }
 
-.section {
-    padding: 80px 10%;
-    text-align: center;
+footer h2{
+    color:#28a745;
+    margin-bottom:10px;
 }
 
-.section h2 {
-    font-size: 36px;
-    margin-bottom: 20px;
-    color: #22c55e;
+footer p{
+    margin:10px 0;
 }
 
-.section-text {
-    max-width: 800px;
-    margin: 0 auto 40px auto;
-    color: #ccc;
-    font-size: 18px;
-    line-height: 1.6;
+/* ===========================
+Scroll Button
+=========================== */
+
+#topBtn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    background:#28a745;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    display:none;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
 }
 
-.image-gallery {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
+#topBtn:hover{
+    transform:scale(1.1);
 }
 
-.image-gallery img {
-    width: 250px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
-    transition: transform 0.3s;
+/* ===========================
+Dark Mode
+=========================== */
+
+.dark{
+    background:#121212;
+    color:white;
 }
 
-.image-gallery img:hover {
-    transform: scale(1.05);
+.dark .navbar{
+    background:#1e1e1e;
 }
 
-.alt-section {
-    background: #111827;
+.dark .card{
+    background:#1f1f1f;
+    color:white;
 }
 
-.recovery-images {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
+.dark .calculator{
+    background:#1f1f1f;
 }
 
-.recovery-images img {
-    width: 250px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
-    transition: 0.3s;
+.dark input{
+    background:#2b2b2b;
+    color:white;
+    border:1px solid #444;
 }
 
-.recovery-images img:hover {
-    transform: scale(1.07);
+.dark footer{
+    background:black;
 }
 
-.healthy-images {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
+/* ===========================
+Animation
+=========================== */
+
+.card,
+.hero-content,
+.section h2{
+    animation:fadeUp .8s ease;
 }
 
-.healthy-images img {
-    width: 300px;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 15px;
-    transition: 0.3s;
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
 }
 
-.healthy-images img:hover {
-    transform: scale(1.07);
+/* ===========================
+Responsive
+=========================== */
+
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:17px;
+    }
+
+    .section{
+        padding:70px 25px;
+    }
+
 }
 
-html{
-    scroll-behavior: smooth;
-}
+@media(max-width:600px){
 
+    .hero h1{
+        font-size:34px;
+    }
 
-.logo{
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    .btn{
+        display:block;
+        margin:15px auto;
+        width:220px;
+    }
+
+    .calculator{
+        padding:25px;
+    }
+
 }
