@@ -14,6 +14,7 @@ body{
     background:#f5f7fb;
     color:#222;
     line-height:1.7;
+    transition:.3s;
 }
 
 /* ===========================
@@ -131,7 +132,6 @@ Hero
     background:white;
     color:#28a745;
 }
-
 /* ===========================
 Sections
 =========================== */
@@ -140,12 +140,13 @@ Sections
     padding:90px 8%;
 }
 
-.section h2{
+.section-title{
     text-align:center;
     font-size:42px;
     margin-bottom:50px;
     color:#28a745;
 }
+
 /* ===========================
 Cards
 =========================== */
@@ -188,35 +189,68 @@ Cards
 }
 
 /* ===========================
+Features Section
+=========================== */
+
+.quote{
+    background:#28a745;
+    color:white;
+    text-align:center;
+    border-radius:20px;
+    margin:40px 8%;
+}
+
+.quote h2{
+    color:white;
+    font-size:32px;
+    font-weight:600;
+}
+/* ===========================
 Calculator
 =========================== */
 
+.calculator-section{
+    padding:90px 8%;
+    background:#eef8f1;
+}
+
 .calculator{
-    max-width:500px;
+    max-width:550px;
     margin:auto;
-    background:white;
+    background:#fff;
     padding:35px;
     border-radius:20px;
     box-shadow:0 10px 30px rgba(0,0,0,.1);
 }
 
-.calculator input{
+.calculator input,
+.calculator select{
     width:100%;
     padding:15px;
-    margin:15px 0;
+    margin:12px 0;
     border:1px solid #ddd;
     border-radius:10px;
-    font-size:17px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+.calculator input:focus,
+.calculator select:focus{
+    border-color:#28a745;
+    box-shadow:0 0 8px rgba(40,167,69,.2);
 }
 
 .calculator button{
     width:100%;
     padding:15px;
+    margin-top:15px;
     border:none;
-    background:#28a745;
-    color:white;
-    font-size:18px;
     border-radius:10px;
+    background:#28a745;
+    color:#fff;
+    font-size:18px;
+    font-weight:600;
     cursor:pointer;
     transition:.3s;
 }
@@ -225,12 +259,16 @@ Calculator
     background:#218838;
 }
 
-.calculator h3{
-    margin-top:20px;
-    text-align:center;
-    color:#28a745;
+#result{
+    margin-top:25px;
+    padding:20px;
+    border-radius:12px;
+    background:#f5f7fb;
+    line-height:2;
+    font-size:17px;
+    font-weight:500;
+    border-left:5px solid #28a745;
 }
-
 /* ===========================
 Footer
 =========================== */
@@ -238,27 +276,61 @@ Footer
 footer{
     background:#111;
     color:white;
+    padding:50px 20px;
     text-align:center;
-    padding:40px 20px;
+}
+
+.footer-content{
+    max-width:900px;
+    margin:auto;
 }
 
 footer h2{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+footer h2 span{
     color:#28a745;
-    margin-bottom:10px;
 }
 
 footer p{
+    color:#ccc;
     margin:10px 0;
 }
 
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin:25px 0;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:#28a745;
+}
+
+.copyright{
+    margin-top:20px;
+    font-size:15px;
+    color:#888;
+}
+
 /* ===========================
-Scroll Button
+Scroll To Top
 =========================== */
 
 #topBtn{
     position:fixed;
-    right:25px;
     bottom:25px;
+    right:25px;
     width:55px;
     height:55px;
     border:none;
@@ -268,12 +340,14 @@ Scroll Button
     font-size:22px;
     cursor:pointer;
     display:none;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
     transition:.3s;
-    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    z-index:999;
 }
 
 #topBtn:hover{
     transform:scale(1.1);
+    background:#218838;
 }
 
 /* ===========================
@@ -289,32 +363,47 @@ Dark Mode
     background:#1e1e1e;
 }
 
+.dark .nav-links a{
+    color:white;
+}
+
 .dark .card{
     background:#1f1f1f;
     color:white;
+}
+
+.dark .card p{
+    color:#ddd;
 }
 
 .dark .calculator{
     background:#1f1f1f;
 }
 
-.dark input{
+.dark .calculator input,
+.dark .calculator select{
     background:#2b2b2b;
     color:white;
     border:1px solid #444;
 }
 
-.dark footer{
-    background:black;
+.dark #result{
+    background:#2b2b2b;
+    color:white;
 }
 
+.dark footer{
+    background:#000;
+}
 /* ===========================
-Animation
+Animations
 =========================== */
 
-.card,
 .hero-content,
-.section h2{
+.card,
+.calculator,
+.section-title,
+.footer-content{
     animation:fadeUp .8s ease;
 }
 
@@ -336,47 +425,192 @@ Animation
 Responsive
 =========================== */
 
-@media(max-width:900px){
+@media(max-width:992px){
 
     .navbar{
         flex-direction:column;
         gap:20px;
+        padding:20px;
     }
 
     .nav-links{
         flex-wrap:wrap;
         justify-content:center;
-        gap:18px;
+        gap:20px;
     }
 
     .hero h1{
-        font-size:42px;
+        font-size:46px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .section,
+    .calculator-section{
+        padding:70px 30px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero{
+        padding:30px 20px;
+    }
+
+    .hero h1{
+        font-size:38px;
     }
 
     .hero p{
         font-size:17px;
     }
 
-    .section{
-        padding:70px 25px;
+    .btn{
+        display:block;
+        width:230px;
+        margin:15px auto;
+        text-align:center;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .section-title{
+        font-size:34px;
     }
 
 }
 
-@media(max-width:600px){
+@media(max-width:480px){
 
-    .hero h1{
-        font-size:34px;
+    .logo h2{
+        font-size:24px;
     }
 
-    .btn{
-        display:block;
-        margin:15px auto;
-        width:220px;
+    .hero h1{
+        font-size:30px;
+    }
+
+    .hero p{
+        font-size:16px;
     }
 
     .calculator{
         padding:25px;
     }
 
+    .calculator input,
+    .calculator select,
+    .calculator button{
+        font-size:16px;
+    }
+
+    #topBtn{
+        width:48px;
+        height:48px;
+        font-size:20px;
+    }
+
+}
+/* ===========================
+Extra Effects
+=========================== */
+
+html{
+    scroll-behavior:smooth;
+}
+
+::selection{
+    background:#28a745;
+    color:#fff;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+button,
+a{
+    transition:all .3s ease;
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+.card img{
+    transition:transform .5s ease;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.hero{
+    overflow:hidden;
+}
+
+.hero-content{
+    max-width:800px;
+    margin:auto;
+}
+
+.calculator{
+    transition:all .3s ease;
+}
+
+.calculator:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+#result strong{
+    color:#28a745;
+}
+
+.dark #result strong{
+    color:#58d68d;
+}
+
+.footer-links a{
+    position:relative;
+}
+
+.footer-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0;
+    height:2px;
+    background:#28a745;
+    transition:.3s;
+}
+
+.footer-links a:hover::after{
+    width:100%;
+}
+
+.nav-links a{
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0;
+    height:2px;
+    background:#28a745;
+    transition:.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
 }
