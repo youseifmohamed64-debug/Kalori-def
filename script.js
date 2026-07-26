@@ -10,11 +10,11 @@ darkBtn.addEventListener("click", () => {
 
     if (document.body.classList.contains("dark")) {
 
-        darkBtn.innerHTML = "☀️";
+        darkBtn.textContent = "☀️";
 
     } else {
 
-        darkBtn.innerHTML = "🌙";
+        darkBtn.textContent = "🌙";
 
     }
 
@@ -44,9 +44,9 @@ topBtn.addEventListener("click", () => {
 
     window.scrollTo({
 
-        top: 0,
+        top:0,
 
-        behavior: "smooth"
+        behavior:"smooth"
 
     });
 
@@ -56,19 +56,19 @@ topBtn.addEventListener("click", () => {
 // Smooth Scroll
 // ===========================
 
-document.querySelectorAll('a[href^="#"]').forEach(link => {
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
 
-    link.addEventListener("click", function (e) {
+    link.addEventListener("click",function(e){
 
         e.preventDefault();
 
-        const target = document.querySelector(this.getAttribute("href"));
+        const target=document.querySelector(this.getAttribute("href"));
 
-        if (target) {
+        if(target){
 
             target.scrollIntoView({
 
-                behavior: "smooth"
+                behavior:"smooth"
 
             });
 
@@ -77,105 +77,120 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     });
 
 });
-
 // ===========================
-// BMI Calculator
+// Health Calculator
 // ===========================
 
-function calculateBMI() {
+function calculateHealth() {
 
-    const weight = parseFloat(document.getElementById("weight").value);
-
-    const height = parseFloat(document.getElementById("height").value) / 100;
+    const age = Number(document.getElementById("age").value);
+    const height = Number(document.getElementById("height").value);
+    const weight = Number(document.getElementById("weight").value);
+    const gender = document.getElementById("gender").value;
+    const activity = Number(document.getElementById("activity").value);
 
     const result = document.getElementById("result");
 
-    if (!weight || !height) {
+    if (!age || !height || !weight) {
 
-        result.innerHTML = "Please enter valid values.";
+        result.innerHTML =
+            "<strong>Please enter valid values.</strong>";
 
         return;
 
     }
 
-    const bmi = weight / (height * height);
+    // BMI
+    const bmi = weight / Math.pow(height / 100, 2);
 
-    let status = "";
+    let bmiStatus = "";
 
     if (bmi < 18.5) {
 
-        status = "Underweight";
+        bmiStatus = "Underweight";
 
     } else if (bmi < 25) {
 
-        status = "Normal";
+        bmiStatus = "Normal Weight";
 
     } else if (bmi < 30) {
 
-        status = "Overweight";
+        bmiStatus = "Overweight";
 
     } else {
 
-        status = "Obese";
+        bmiStatus = "Obese";
 
     }
 
-    result.innerHTML =
-        `BMI: ${bmi.toFixed(1)} (${status})`;
+    // BMR
+    let bmr;
 
-}
-// ===========================
-// Calories Calculator
-// ===========================
+    if (gender === "male") {
 
-function calculateCalories() {
+        bmr =
+            10 * weight +
+            6.25 * height -
+            5 * age +
+            5;
 
-    const age = parseFloat(document.getElementById("age").value);
+    } else {
 
-    const weight = parseFloat(document.getElementById("weightCal").value);
-
-    const height = parseFloat(document.getElementById("heightCal").value);
-
-    const result = document.getElementById("caloriesResult");
-
-    if (!age || !weight || !height) {
-
-        result.innerHTML = "Please enter valid values.";
-
-        return;
+        bmr =
+            10 * weight +
+            6.25 * height -
+            5 * age -
+            161;
 
     }
 
-    // Mifflin-St Jeor Equation (Male)
-    const calories =
-        (10 * weight) +
-        (6.25 * height) -
-        (5 * age) +
-        5;
+    const calories = Math.round(bmr * activity);
 
-    result.innerHTML =
-        `Estimated Calories: ${Math.round(calories)} kcal/day`;
+    // Ideal Weight
+    const idealWeight =
+        gender === "male"
+            ? 50 + 0.9 * (height - 152)
+            : 45.5 + 0.9 * (height - 152);
+
+    // Protein
+    const protein = Math.round(weight * 1.6);
+
+    // Water
+    const water = (weight * 35) / 1000;
+
+    result.innerHTML = `
+        <strong>BMI:</strong> ${bmi.toFixed(1)} (${bmiStatus})<br><br>
+
+        <strong>Ideal Weight:</strong> ${idealWeight.toFixed(1)} kg<br><br>
+
+        <strong>Daily Calories:</strong> ${calories} kcal/day<br><br>
+
+        <strong>Protein Needs:</strong> ${protein} g/day<br><br>
+
+        <strong>Water Intake:</strong> ${water.toFixed(1)} L/day
+    `;
 
 }
-
 // ===========================
 // Reveal Animation
 // ===========================
 
-const revealElements = document.querySelectorAll(".card, .section, .hero-content");
+const revealElements = document.querySelectorAll(
+    ".card, .section, .calculator, .hero-content"
+);
 
 function revealOnScroll() {
 
     const trigger = window.innerHeight - 100;
 
-    revealElements.forEach(item => {
+    revealElements.forEach(element => {
 
-        const top = item.getBoundingClientRect().top;
+        const top = element.getBoundingClientRect().top;
 
         if (top < trigger) {
 
-            item.style.opacity = "1";
-            item.style.transform = "translateY(0)";
+            element.style.opacity = "1";
+            element.style.transform = "translateY(0)";
 
         }
 
@@ -183,11 +198,11 @@ function revealOnScroll() {
 
 }
 
-revealElements.forEach(item => {
+revealElements.forEach(element => {
 
-    item.style.opacity = "0";
-    item.style.transform = "translateY(40px)";
-    item.style.transition = "all .7s ease";
+    element.style.opacity = "0";
+    element.style.transform = "translateY(40px)";
+    element.style.transition = "all .7s ease";
 
 });
 
@@ -232,7 +247,10 @@ window.addEventListener("scroll", () => {
 
         const top = section.offsetTop - 120;
 
-        if (window.scrollY >= top) {
+        const height = section.offsetHeight;
+
+        if (window.scrollY >= top &&
+            window.scrollY < top + height) {
 
             current = section.getAttribute("id");
 
@@ -253,6 +271,27 @@ window.addEventListener("scroll", () => {
     });
 
 });
+// ===========================
+// Input Validation
+// ===========================
+
+const numberInputs = document.querySelectorAll(
+    "#age, #height, #weight"
+);
+
+numberInputs.forEach(input => {
+
+    input.addEventListener("input", () => {
+
+        if (input.value < 0) {
+
+            input.value = "";
+
+        }
+
+    });
+
+});
 
 // ===========================
 // Welcome Message
@@ -262,4 +301,48 @@ window.addEventListener("load", () => {
 
     console.log("Welcome to KaloriDef");
 
+    revealOnScroll();
+
 });
+
+// ===========================
+// Enter Key Support
+// ===========================
+
+numberInputs.forEach(input => {
+
+    input.addEventListener("keypress", function (e) {
+
+        if (e.key === "Enter") {
+
+            calculateHealth();
+
+        }
+
+    });
+
+});
+
+// ===========================
+// Button Hover Effect
+// ===========================
+
+document.querySelectorAll("button").forEach(button => {
+
+    button.addEventListener("mouseenter", () => {
+
+        button.style.transform = "scale(1.03)";
+
+    });
+
+    button.addEventListener("mouseleave", () => {
+
+        button.style.transform = "scale(1)";
+
+    });
+
+});
+
+// ===========================
+// End Of File
+// ===========================
