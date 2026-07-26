@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -5,225 +8,382 @@
     <title>KaloriDef | Fitness & Healthy Lifestyle</title>
 
     <meta name="description"
-        content="KaloriDef is a fitness and healthy lifestyle website that helps users improve workouts, recovery, and nutrition.">
+        content="KaloriDef helps you calculate calories, BMI, ideal weight and improve your healthy lifestyle.">
 
     <link rel="icon" type="image/png" href="favicon.png">
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
-
-    <script defer src="script.js"></script>
 </head>
+
 <body>
+
+    <!-- Navbar -->
+
     <nav class="navbar">
 
-    <div class="logo">
-        <h2>Kalori<span>Def</span></h2>
-    </div>
+        <div class="logo">
 
-    <ul class="nav-links">
-
-        <li>
-            <a href="#">Home</a>
-        </li>
-
-        <li>
-            <a href="#fitness">Fitness</a>
-        </li>
-
-        <li>
-            <a href="#recovery">Recovery</a>
-        </li>
-
-        <li>
-            <a href="#healthy">Healthy Food</a>
-        </li>
-
-        <li>
-            <a href="#calculator">Calculator</a>
-        </li>
-
-    </ul>
-
-    <button id="darkModeBtn">
-        🌙
-    </button>
-
-</nav>
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h1>
-            Burn Smart.
-            <span>Recover Better.</span>
-        </h1>
-
-        <p>
-            Your complete platform for fitness,
-            nutrition, recovery and healthy living.
-        </p>
-
-        <div class="hero-buttons">
-
-            <a href="#fitness" class="btn">
-                Explore
-            </a>
-
-            <a href="#calculator" class="btn btn-outline">
-                BMI Calculator
-            </a>
+            <h2>Kalori<span>Def</span></h2>
 
         </div>
 
-    </div>
+        <ul class="nav-links">
 
-</section>
-<section id="calculator" class="section">
+            <li><a href="#home">Home</a></li>
 
-    <h2>BMI Calculator</h2>
+            <li><a href="#fitness">Fitness</a></li>
 
-    <div class="calculator">
+            <li><a href="#recovery">Recovery</a></li>
 
-        <input
-            type="number"
-            id="weight"
-            placeholder="Weight (kg)">
+            <li><a href="#healthy">Healthy Food</a></li>
 
-        <input
-            type="number"
-            id="height"
-            placeholder="Height (cm)">
+            <li><a href="#calculator">Calculator</a></li>
 
-        <button onclick="calculateBMI()">
-            Calculate
+        </ul>
+
+        <button id="darkModeBtn">
+            🌙
         </button>
 
-        <h3 id="result"></h3>
+    </nav>
 
-    </div>
+    <!-- Hero -->
 
-</section>
-<section id="calculator" class="section">
+    <section id="home" class="hero">
 
-    <h2>BMI Calculator</h2>
+        <div class="hero-content">
 
-    <div class="calculator">
+            <h1>
 
-        <input
-            type="number"
-            id="weight"
-            placeholder="Weight (kg)">
+                Build Your Best
 
-        <input
-            type="number"
-            id="height"
-            placeholder="Height (cm)">
+                <span>Healthy Lifestyle</span>
 
-        <button onclick="calculateBMI()">
-            Calculate
-        </button>
+            </h1>
 
-        <h3 id="result"></h3>
+            <p>
 
-    </div>
+                Calculate your BMI, Ideal Weight, Daily Calories,
+                Water Intake and Protein Needs in one place.
 
-</section>
+            </p>
 
-<section id="fitness" class="section">
+            <div class="hero-buttons">
 
-    <h2>Fitness</h2>
+                <a href="#calculator" class="btn">
 
-    <div class="cards">
+                    Get Started
 
-    </div>
+                </a>
 
-</section>
-<section id="recovery" class="section">
+                <a href="#fitness" class="btn btn-outline">
 
-    <h2>Recovery</h2>
+                    Explore
 
-    <div class="cards">
+                </a>
 
-    </div>
+            </div>
 
-</section>
-<section id="healthy" class="section">
+        </div>
 
-    <h2>Healthy Food</h2>
+    </section>
+        <!-- Fitness -->
 
-    <div class="cards">
+    <section id="fitness" class="section">
 
+        <h2 class="section-title">Fitness</h2>
 
-    </div>
+        <div class="cards">
 
-</section>
-<section class="section">
+            <div class="card">
 
-    <h2>Calories Calculator</h2>
+                <img src="fitness/fitness1.jpg" alt="Strength Training">
 
-    <div class="calculator">
+                <h3>Strength Training</h3>
 
-        <input
-            type="number"
-            id="age"
-            placeholder="Age">
+                <p>
+                    Build muscles, improve endurance, and increase your overall strength with effective resistance exercises.
+                </p>
 
-        <input
-            type="number"
-            id="weightCal"
-            placeholder="Weight (kg)">
+            </div>
 
-        <input
-            type="number"
-            id="heightCal"
-            placeholder="Height (cm)">
+            <div class="card">
 
-        <button onclick="calculateCalories()">
+                <img src="fitness/fitness2.jpg" alt="Cardio Exercise">
 
-            Calculate Calories
+                <h3>Cardio Exercise</h3>
 
-        </button>
+                <p>
+                    Improve heart health, burn calories, and boost stamina through regular cardiovascular workouts.
+                </p>
 
-        <h3 id="caloriesResult"></h3>
+            </div>
 
-    </div>
+            <div class="card">
 
-</section>
-<footer>
+                <img src="fitness/fitness3.jpg" alt="Workout Routine">
 
-    <h2>KaloriDef</h2>
+                <h3>Workout Routine</h3>
 
-    <p>
+                <p>
+                    Stay consistent with structured workout plans designed for beginners and advanced athletes.
+                </p>
 
-        Eat Healthy.
-        Train Better.
-        Live Strong.
+            </div>
 
-    </p>
+        </div>
 
-    <p>
+    </section>
 
-        © 2026 All Rights Reserved.
+    <!-- Recovery -->
 
-    </p>
+    <section id="recovery" class="section">
 
-</footer>
-<button id="topBtn">
+        <h2 class="section-title">Recovery</h2>
 
-↑
+        <div class="cards">
 
-</button>
-<button id="topBtn">
+            <div class="card">
 
-↑
+                <img src="recovery/recovery1.jpg" alt="Recovery">
 
-</button>
+                <h3>Muscle Recovery</h3>
 
-<script src="script.js"></script>
-</body>
+                <p>
+                    Allow your muscles to recover properly through quality sleep, hydration, and active recovery.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <img src="recovery/recovery2.jpg" alt="Stretching">
+
+                <h3>Stretching</h3>
+
+                <p>
+                    Improve flexibility and reduce the risk of injuries with daily stretching exercises.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <img src="recovery/recovery3.jpg" alt="Relaxation">
+
+                <h3>Relaxation</h3>
+
+                <p>
+                    Relax your body and mind using breathing techniques, yoga, and proper rest.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+        <!-- Healthy Food -->
+
+    <section id="healthy" class="section">
+
+        <h2 class="section-title">Healthy Food</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <img src="healthy_food/food1.jpg" alt="Healthy Breakfast">
+
+                <h3>Healthy Breakfast</h3>
+
+                <p>
+                    Start your day with a balanced breakfast rich in protein, healthy fats, and complex carbohydrates.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <img src="healthy_food/food2.jpg" alt="Balanced Meal">
+
+                <h3>Balanced Meals</h3>
+
+                <p>
+                    Eat lean protein, vegetables, fruits, and whole grains to maintain energy throughout the day.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <img src="healthy_food/food3.jpg" alt="Healthy Snacks">
+
+                <h3>Healthy Snacks</h3>
+
+                <p>
+                    Choose nuts, yogurt, and fresh fruits instead of processed snacks to support your fitness goals.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Health Calculator -->
+
+    <section id="calculator" class="calculator-section">
+
+        <h2 class="section-title">Health Calculator</h2>
+
+        <div class="calculator">
+
+            <input type="number" id="age" placeholder="Age">
+
+            <input type="number" id="height" placeholder="Height (cm)">
+
+            <input type="number" id="weight" placeholder="Weight (kg)">
+
+            <select id="gender">
+
+                <option value="male">Male</option>
+
+                <option value="female">Female</option>
+
+            </select>
+
+            <select id="activity">
+
+                <option value="1.2">Sedentary</option>
+
+                <option value="1.375">Light Activity</option>
+
+                <option value="1.55">Moderate Activity</option>
+
+                <option value="1.725">Very Active</option>
+
+                <option value="1.9">Athlete</option>
+
+            </select>
+
+            <button onclick="calculateHealth()">
+
+                Calculate
+
+            </button>
+
+            <div id="result"></div>
+
+        </div>
+
+    </section>
+        <!-- Scroll To Top -->
+
+    <button id="topBtn" title="Go to top">
+
+        ↑
+
+    </button>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <h2>Kalori<span>Def</span></h2>
+
+            <p>
+
+                Your partner for a healthier lifestyle.
+
+            </p>
+
+            <div class="footer-links">
+
+                <a href="#home">Home</a>
+
+                <a href="#fitness">Fitness</a>
+
+                <a href="#recovery">Recovery</a>
+
+                <a href="#healthy">Healthy Food</a>
+
+                <a href="#calculator">Calculator</a>
+
+            </div>
+
+            <p class="copyright">
+
+                © 2026 KaloriDef. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+        <!-- Features -->
+
+    <section class="section">
+
+        <h2 class="section-title">Why Choose KaloriDef?</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>💪 Fitness Plans</h3>
+
+                <p>
+                    Follow effective workout programs designed for beginners and advanced athletes.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🥗 Healthy Nutrition</h3>
+
+                <p>
+                    Discover healthy meals that help you build muscle, lose fat, and stay energetic.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>📊 Smart Calculations</h3>
+
+                <p>
+                    Calculate BMI, daily calories, ideal weight, protein needs, and water intake instantly.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Quote -->
+
+    <section class="section quote">
+
+        <h2>
+
+            "Take care of your body. It's the only place you have to live."
+
+        </h2>
+
+    </section>
+    </body>
+
+</html>
